@@ -1,0 +1,30 @@
+add_filter( 'gform_confirmation_1', 'fdc_skin_form_redirect', 10, 4 );
+function fdc_skin_form_redirect( $confirmation, $form, $entry, $ajax ) {
+
+    $field_ids = array( 6, 14, 13 );
+
+    $no_value = 'gsurvey68ab45f58';
+
+    $all_no = true;
+
+    foreach ( $field_ids as $field_id ) {
+        $value = rgar( $entry, $field_id );
+
+       
+        if ( $value !== $no_value ) {
+            $all_no = false;
+            break;
+        }
+    }
+
+    
+    if ( $all_no ) {
+        $confirmation = array(
+            'redirect' => 'https://fleursdecoton.weblnnovators.com/book-now/'
+        );
+    }
+
+   
+    return $confirmation;
+}
+
